@@ -1,0 +1,334 @@
+{
+    "meta": {
+      "siteUrl": "https://www.igorclean.com.br/",
+      "project": "Ig Clean",
+      "configFile": "config.js",
+      "language": "pt-BR",
+      "lastAnalyzed": "2026-05-16",
+      "notes": [
+        "Valores em 'data' vêm principalmente de config.js.",
+        "Campos com editableViaConfig: false estão hardcoded nos componentes e exigiriam alteração de código para expor no config."
+      ]
+    },
+    "global": {
+      "sectionId": "global",
+      "label": "Configurações globais",
+      "fields": [
+        { "key": "company.name", "type": "string", "label": "Nome da empresa", "editableViaConfig": true },
+        { "key": "company.tagline", "type": "string", "label": "Slogan curto", "editableViaConfig": true },
+        { "key": "company.description", "type": "text", "label": "Descrição (rodapé)", "editableViaConfig": true },
+        { "key": "company.location", "type": "string", "label": "Área de atendimento", "editableViaConfig": true },
+        { "key": "company.email", "type": "email", "label": "E-mail", "editableViaConfig": true },
+        { "key": "company.whatsapp", "type": "phone", "label": "WhatsApp (E.164)", "editableViaConfig": true },
+        { "key": "company.whatsappDisplay", "type": "string", "label": "WhatsApp (exibição)", "editableViaConfig": true },
+        { "key": "company.instagram", "type": "string", "label": "Instagram (@)", "editableViaConfig": true },
+        { "key": "company.instagramUrl", "type": "url", "label": "URL do Instagram", "editableViaConfig": true },
+        { "key": "colors.primary", "type": "color", "label": "Cor primária", "editableViaConfig": true },
+        { "key": "colors.secondary", "type": "color", "label": "Cor secundária", "editableViaConfig": true },
+        { "key": "colors.accent", "type": "color", "label": "Cor de destaque", "editableViaConfig": true },
+        { "key": "seo.title", "type": "string", "label": "Título SEO", "editableViaConfig": true },
+        { "key": "seo.description", "type": "text", "label": "Meta description", "editableViaConfig": true },
+        { "key": "seo.keywords", "type": "string", "label": "Palavras-chave", "editableViaConfig": true }
+      ],
+      "data": {
+        "company": {
+          "name": "Ig Clean",
+          "tagline": "Higienização profissional de estofados automotivos e residenciais",
+          "description": "Cuidamos da sua saúde e conforto, eliminando ácaros, fungos e sujeiras profundas",
+          "location": "Goiânia, Senador Canedo, Aparecida de Goiânia e região",
+          "email": "igclean25@gmail.com",
+          "whatsapp": "+5562992165104",
+          "whatsappDisplay": "(62) 99216-5104",
+          "instagram": "@igclean.limp",
+          "instagramUrl": "https://instagram.com/igclean.limp"
+        },
+        "colors": {
+          "primary": "#006400",
+          "secondary": "#32CD32",
+          "accent": "#49fb3c"
+        },
+        "seo": {
+          "title": "Ig Clean - Higienização de Estofados em Goiânia",
+          "description": "Higienização profissional de estofados automotivos e residenciais em Goiânia. Eliminamos ácaros, fungos e sujeiras profundas. Orçamento gratuito!",
+          "keywords": "limpeza estofados Goiânia, higienização carros, limpeza sofá, limpeza colchão, Aparecida Goiânia, Senador Canedo"
+        }
+      }
+    },
+    "sections": [
+      {
+        "sectionId": "header",
+        "label": "Cabeçalho / Navegação",
+        "anchor": null,
+        "component": "components/header.tsx",
+        "visibleOnSite": true,
+        "fields": [
+          { "key": "company.name", "type": "string", "label": "Logo / nome no topo", "editableViaConfig": true },
+          { "key": "navigation", "type": "array", "label": "Itens do menu", "itemSchema": { "name": "string", "href": "string (#hero, #servicos, etc.)" }, "editableViaConfig": true }
+        ],
+        "data": {
+          "logoText": "Ig Clean",
+          "navigation": [
+            { "name": "Início", "href": "#hero" },
+            { "name": "Serviços", "href": "#servicos" },
+            { "name": "Sobre", "href": "#sobre" },
+            { "name": "Contato", "href": "#contato" }
+          ]
+        }
+      },
+      {
+        "sectionId": "hero",
+        "label": "Hero (banner principal)",
+        "anchor": "#hero",
+        "component": "components/hero.tsx",
+        "visibleOnSite": true,
+        "fields": [
+          { "key": "hero.backgroundImage", "type": "imageUrl", "label": "Imagem de fundo", "editableViaConfig": true },
+          { "key": "hero.subtitle", "type": "text", "label": "Subtítulo", "editableViaConfig": true },
+          { "key": "hero.ctaText", "type": "string", "label": "Texto botão principal", "editableViaConfig": true },
+          { "key": "company.location", "type": "string", "label": "Localização (com ícone 📍)", "editableViaConfig": true },
+          { "key": "hero.title", "type": "string", "label": "Título completo", "editableViaConfig": true, "note": "Existe no config mas NÃO é usado no componente" },
+          { "key": "hero.titleLines", "type": "array", "label": "Linhas do título H1", "editableViaConfig": false, "defaultOnSite": ["Higienização", "Profissional", "de Estofados"] },
+          { "key": "hero.secondaryCtaText", "type": "string", "label": "Botão secundário", "editableViaConfig": false, "defaultOnSite": "Saiba Mais" },
+          { "key": "hero.stats", "type": "array", "label": "Cards de estatísticas", "editableViaConfig": false, "defaultOnSite": [
+            { "value": "100%", "label": "Satisfação Garantida" },
+            { "value": "24h", "label": "Atendimento Rápido" },
+            { "value": "5★", "label": "Avaliação dos Clientes" }
+          ]},
+          { "key": "hero.scrollHint", "type": "string", "label": "Texto 'role para baixo'", "editableViaConfig": false, "defaultOnSite": "Role para baixo" },
+          { "key": "hero.whatsappMessage", "type": "text", "label": "Mensagem padrão WhatsApp", "editableViaConfig": false }
+        ],
+        "data": {
+          "title": "Higienização profissional de estofados automotivos e residenciais",
+          "titleRenderedOnSite": {
+            "line1": "Higienização",
+            "line2": "Profissional",
+            "line3": "de Estofados"
+          },
+          "subtitle": "Cuidamos da sua saúde e conforto, eliminando ácaros, fungos e sujeiras profundas",
+          "location": "Goiânia, Senador Canedo, Aparecida de Goiânia e região",
+          "ctaText": "Solicitar Orçamento",
+          "secondaryCtaText": "Saiba Mais",
+          "backgroundImage": "https://drywashlavanderia.com.br/wp-content/uploads/2024/01/3-23.jpg",
+          "stats": [
+            { "value": "100%", "label": "Satisfação Garantida" },
+            { "value": "24h", "label": "Atendimento Rápido" },
+            { "value": "5★", "label": "Avaliação dos Clientes" }
+          ],
+          "scrollHint": "Role para baixo"
+        }
+      },
+      {
+        "sectionId": "services",
+        "label": "Nossos Serviços",
+        "anchor": "#servicos",
+        "component": "components/services.tsx",
+        "visibleOnSite": true,
+        "fields": [
+          { "key": "services.sectionTitle", "type": "string", "label": "Título da seção", "editableViaConfig": false, "defaultOnSite": "Nossos Serviços" },
+          { "key": "services.sectionDescription", "type": "text", "label": "Descrição introdutória", "editableViaConfig": false },
+          { "key": "services", "type": "array", "label": "Lista de serviços", "editableViaConfig": true, "itemSchema": {
+            "id": "number",
+            "title": "string",
+            "description": "text",
+            "icon": "enum:Sofa|Bed|Armchair|Car",
+            "image": "imageUrl",
+            "features": "string[]"
+          }},
+          { "key": "services.cardCtaText", "type": "string", "label": "CTA nos cards", "editableViaConfig": false, "defaultOnSite": "Solicitar Orçamento" },
+          { "key": "services.detailCtaText", "type": "string", "label": "CTA no painel detalhado", "editableViaConfig": false, "defaultOnSite": "Solicitar Orçamento Gratuito" },
+          { "key": "services.featuresTitle", "type": "string", "label": "Título da lista de benefícios", "editableViaConfig": false, "defaultOnSite": "O que está incluído:" }
+        ],
+        "data": {
+          "sectionTitle": "Nossos Serviços",
+          "sectionDescription": "Oferecemos higienização profissional para todos os tipos de estofados, garantindo limpeza profunda e ambientes mais saudáveis.",
+          "services": [
+            {
+              "id": 1,
+              "title": "Limpeza de Sofás",
+              "description": "Higienização completa de sofás e estofados residenciais. Utilizamos produtos específicos para cada tipo de tecido, garantindo limpeza sem danificar.",
+              "icon": "Sofa",
+              "image": "https://seatcleaner.com.br/wp-content/uploads/2025/03/higienizacao-de-estofados-em-cidade-moncoes.jpg",
+              "features": ["Limpeza de todos os tecidos", "Remoção de ácaros", "Produtos ecológicos", "Resultado duradouro"]
+            },
+            {
+              "id": 2,
+              "title": "Limpeza de Colchões e Camas",
+              "description": "Higienização profunda de colchões, eliminando ácaros, fungos e bactérias. Garantimos um sono mais saudável e confortável para toda a família.",
+              "icon": "Bed",
+              "image": "https://drycleancarpete.com.br/wp-content/uploads/2018/08/limpeza_colchao.jpg",
+              "features": ["Eliminação de ácaros", "Remoção de manchas", "Higienização anti-alérgica", "Secagem completa"]
+            },
+            {
+              "id": 3,
+              "title": "Limpeza de Poltronas e Cadeiras",
+              "description": "Limpeza especializada de poltronas, cadeiras e móveis estofados. Cuidado especial com cada peça, preservando a qualidade e durabilidade.",
+              "icon": "Armchair",
+              "image": "https://transform.octanecdn.com/crop/1600x933/https://octanecdn.com/zrengine/zrengine_634768428.jpg",
+              "features": ["Cuidado com cada material", "Limpeza detalhada", "Preservação da qualidade", "Atendimento personalizado"]
+            },
+            {
+              "id": 4,
+              "title": "Higienização de Bancos de Carros",
+              "description": "Limpeza profunda dos estofados automotivos, removendo sujeira, manchas e odores. Eliminamos ácaros e bactérias, deixando seu carro com aspecto de novo.",
+              "icon": "Car",
+              "image": "https://s.zst.com.br/cms-assets/2021/06/como-limpar-banco-de-carro.jpg",
+              "features": ["Remoção de manchas", "Eliminação de odores", "Proteção contra ácaros", "Secagem rápida"]
+            }
+          ]
+        }
+      },
+      {
+        "sectionId": "about",
+        "label": "Sobre a Ig Clean",
+        "anchor": "#sobre",
+        "component": "components/about.tsx",
+        "visibleOnSite": true,
+        "fields": [
+          { "key": "about.title", "type": "string", "label": "Título", "editableViaConfig": true },
+          { "key": "about.subtitle", "type": "string", "label": "Subtítulo", "editableViaConfig": true },
+          { "key": "about.content", "type": "richtext", "label": "Texto (parágrafos separados por \\n\\n)", "editableViaConfig": true },
+          { "key": "about.image", "type": "imageUrl", "label": "Foto da equipe", "editableViaConfig": true },
+          { "key": "about.values", "type": "array", "label": "Pilares (Qualidade, Confiança, Agilidade)", "editableViaConfig": true, "itemSchema": { "title": "string", "description": "string", "icon": "enum:Award|Shield|Clock" }},
+          { "key": "about.experienceBadge", "type": "object", "label": "Selo de experiência", "editableViaConfig": false, "defaultOnSite": { "value": "5+", "line1": "Anos de", "line2": "Experiência" }},
+          { "key": "about.ctaText", "type": "string", "label": "Botão CTA", "editableViaConfig": false, "defaultOnSite": "Entre em Contato" },
+          { "key": "about.imageAlt", "type": "string", "label": "Alt da imagem", "editableViaConfig": false, "defaultOnSite": "Equipe profissional Ig Clean" }
+        ],
+        "data": {
+          "title": "Sobre a Ig Clean",
+          "subtitle": "Qualidade e confiança em cada serviço",
+          "content": "A Ig Clean nasceu da paixão por oferecer ambientes mais limpos e saudáveis. Com anos de experiência no mercado de higienização, desenvolvemos técnicas especializadas que garantem a remoção completa de sujeiras, ácaros, fungos e bactérias dos seus estofados.\n\nNossa missão é proporcionar saúde e conforto através de serviços de altíssima qualidade, utilizando equipamentos modernos e produtos ecologicamente corretos. Atendemos toda a região metropolitana de Goiânia com agilidade e profissionalismo.",
+          "image": "https://freeimage.host/i/gemini-generated-image-zfo5m7zfo5m7zfo5.KrFRhmX",
+          "experienceBadge": { "value": "5+", "line1": "Anos de", "line2": "Experiência" },
+          "ctaText": "Entre em Contato",
+          "values": [
+            { "title": "Qualidade", "description": "Utilizamos equipamentos profissionais e técnicas avançadas", "icon": "Award" },
+            { "title": "Confiança", "description": "Profissionais qualificados e atendimento transparente", "icon": "Shield" },
+            { "title": "Agilidade", "description": "Atendimento rápido e pontual em toda a região", "icon": "Clock" }
+          ]
+        }
+      },
+      {
+        "sectionId": "testimonials",
+        "label": "Depoimentos de clientes",
+        "anchor": null,
+        "component": "components/testimonials.tsx",
+        "visibleOnSite": true,
+        "fields": [
+          { "key": "testimonials.sectionTitle", "type": "string", "label": "Título da seção", "editableViaConfig": false, "defaultOnSite": "O que nossos clientes dizem" },
+          { "key": "testimonials.sectionDescription", "type": "text", "label": "Descrição", "editableViaConfig": false },
+          { "key": "testimonials", "type": "array", "label": "Depoimentos", "editableViaConfig": true, "itemSchema": { "id": "number", "name": "string", "location": "string", "text": "text", "rating": "number(1-5)" }},
+          { "key": "testimonials.ctaBlock.title", "type": "string", "label": "Título do bloco CTA", "editableViaConfig": false, "defaultOnSite": "Seja o próximo cliente satisfeito!" },
+          { "key": "testimonials.ctaBlock.description", "type": "text", "label": "Texto do bloco CTA", "editableViaConfig": false },
+          { "key": "testimonials.ctaBlock.primaryButton", "type": "string", "label": "Botão orçamento", "editableViaConfig": false, "defaultOnSite": "Solicitar Orçamento" },
+          { "key": "testimonials.ctaBlock.secondaryButton", "type": "string", "label": "Botão contato", "editableViaConfig": false, "defaultOnSite": "Fale Conosco" }
+        ],
+        "data": {
+          "sectionTitle": "O que nossos clientes dizem",
+          "sectionDescription": "A satisfação dos nossos clientes é nossa maior recompensa. Veja o que eles falam sobre nossos serviços.",
+          "testimonials": [
+            {
+              "id": 1,
+              "name": "Maria Santos",
+              "location": "Goiânia - GO",
+              "text": "Excelente serviço! Meu sofá ficou como novo. Os profissionais da Ig Clean são muito cuidadosos e o resultado superou minhas expectativas. Recomendo!",
+              "rating": 5
+            },
+            {
+              "id": 2,
+              "name": "João Silva",
+              "location": "Aparecida de Goiânia - GO",
+              "text": "Fizeram a limpeza dos bancos do meu carro e ficou perfeito. Removeram manchas que eu achava impossível de sair. Atendimento excelente e preço justo.",
+              "rating": 5
+            },
+            {
+              "id": 3,
+              "name": "Ana Oliveira",
+              "location": "Senador Canedo - GO",
+              "text": "Higienizaram o colchão do meu filho alérgico e a diferença foi notável. Ele parou de ter crises durante a noite. Serviço profissional e confiável.",
+              "rating": 5
+            }
+          ],
+          "ctaBlock": {
+            "title": "Seja o próximo cliente satisfeito!",
+            "description": "Junte-se aos centenas de clientes que já confiaram na Ig Clean para cuidar de seus estofados e móveis.",
+            "primaryButton": "Solicitar Orçamento",
+            "secondaryButton": "Fale Conosco"
+          }
+        }
+      },
+      {
+        "sectionId": "contact",
+        "label": "Entre em Contato",
+        "anchor": "#contato",
+        "component": "components/contact.tsx",
+        "visibleOnSite": true,
+        "fields": [
+          { "key": "contact.title", "type": "string", "label": "Título", "editableViaConfig": true },
+          { "key": "contact.subtitle", "type": "string", "label": "Subtítulo", "editableViaConfig": true },
+          { "key": "contact.backgroundImage", "type": "imageUrl", "label": "Imagem de fundo", "editableViaConfig": true },
+          { "key": "contact.formFields", "type": "object", "label": "Rótulos do formulário", "editableViaConfig": true },
+          { "key": "contact.ctaText", "type": "string", "label": "Texto do botão enviar", "editableViaConfig": true },
+          { "key": "contact.whatsappText", "type": "string", "label": "Texto botão WhatsApp", "editableViaConfig": true },
+          { "key": "contact.instagramText", "type": "string", "label": "Texto botão Instagram", "editableViaConfig": true },
+          { "key": "contact.phoneLabel", "type": "string", "label": "Rótulo telefone", "editableViaConfig": false, "defaultOnSite": "Telefone / WhatsApp" },
+          { "key": "contact.emailLabel", "type": "string", "label": "Rótulo e-mail", "editableViaConfig": false, "defaultOnSite": "E-mail" },
+          { "key": "contact.areaLabel", "type": "string", "label": "Rótulo área", "editableViaConfig": false, "defaultOnSite": "Área de Atendimento" },
+          { "key": "contact.formTitle", "type": "string", "label": "Título do formulário", "editableViaConfig": false, "defaultOnSite": "Envie sua Mensagem" },
+          { "key": "contact.requiredFieldsNote", "type": "string", "label": "Nota campos obrigatórios", "editableViaConfig": false, "defaultOnSite": "* Campos obrigatórios" }
+        ],
+        "data": {
+          "title": "Entre em Contato",
+          "subtitle": "Solicite seu orçamento gratuito",
+          "backgroundImage": "https://lh3.googleusercontent.com/S8_zio60AubE-EckTkoGGvsYD8s3SkgT18YEp2to7nRdDOsmUZ0ttVrfm7nnRmWLpjf65DllpKI1jF6T61BJM_tvh5P0MWOmQA=w3840-h2160-c-rw-v3",
+          "formFields": {
+            "name": "Nome completo",
+            "phone": "Telefone",
+            "message": "Mensagem"
+          },
+          "ctaText": "Enviar Mensagem",
+          "whatsappText": "WhatsApp",
+          "instagramText": "Instagram",
+          "contactCards": {
+            "phoneLabel": "Telefone / WhatsApp",
+            "emailLabel": "E-mail",
+            "areaLabel": "Área de Atendimento"
+          },
+          "phone": "(62) 99216-5104",
+          "email": "igclean25@gmail.com",
+          "area": "Goiânia, Senador Canedo, Aparecida de Goiânia e região"
+        }
+      },
+      {
+        "sectionId": "footer",
+        "label": "Rodapé",
+        "anchor": null,
+        "component": "components/footer.tsx",
+        "visibleOnSite": true,
+        "fields": [
+          { "key": "footer.copyright", "type": "string", "label": "Copyright", "editableViaConfig": true },
+          { "key": "footer.address", "type": "string", "label": "Texto de cobertura", "editableViaConfig": true },
+          { "key": "footer.email", "type": "email", "label": "E-mail exibido", "editableViaConfig": true },
+          { "key": "footer.developerLine", "type": "string", "label": "Linha de créditos", "editableViaConfig": false, "defaultOnSite": "Desenvolvido com ❤️ para higienização profissional" },
+          { "key": "footer.contactHeading", "type": "string", "label": "Título coluna contato", "editableViaConfig": false, "defaultOnSite": "Contato" },
+          { "key": "footer.navigationHeading", "type": "string", "label": "Título coluna navegação", "editableViaConfig": false, "defaultOnSite": "Navegação" }
+        ],
+        "data": {
+          "copyright": "© 2026 Ig Clean. Todos os direitos reservados.",
+          "address": "Atendemos Goiânia, Senador Canedo, Aparecida de Goiânia e região",
+          "email": "igclean25@gmail.com",
+          "developerLine": "Desenvolvido com ❤️ para higienização profissional",
+          "description": "Cuidamos da sua saúde e conforto, eliminando ácaros, fungos e sujeiras profundas"
+        }
+      }
+    ],
+    "customizationSummary": {
+      "totalSections": 7,
+      "fullyConfigurableViaConfig": ["global", "header", "services.items", "about", "testimonials.items", "contact", "footer"],
+      "partiallyHardcoded": ["hero", "services.headers", "testimonials.headers", "about.badge", "footer.credits"],
+      "recommendedNextSteps": [
+        "Mover hero.titleLines, hero.stats e textos de seção para config.js",
+        "Unificar footer.email com company.email (hoje duplicado)",
+        "Expor services.sectionTitle e testimonials.sectionTitle no config"
+      ]
+    }
+  }
